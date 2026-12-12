@@ -24,6 +24,7 @@ yarn-error.log*
 # local env files
 .env
 .env*.local
+.env
 
 # runtime contact submissions
 /data/
