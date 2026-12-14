@@ -12,8 +12,6 @@ function escapeHtml(value = "") {
 }
 
 export function isSmtpConfigured() {
-  const hasHostOrService = Boolean(process.env.SMTP_HOST || process.env.SMTP_SERVICE);
-  return Boolean(hasHostOrService && process.env.SMTP_USER && process.env.SMTP_PASS);
   return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
@@ -28,28 +26,23 @@ function getTransporter() {
       ? process.env.SMTP_SECURE === "true"
       : port === 465;
 
-  const transportConfig = process.env.SMTP_SERVICE
   const transportConfig = process.env.SMTP_HOST
     ? {
-        service: process.env.SMTP_SERVICE,
-        host: process.env.SMTP_HOST,
-        port,
-        secure,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      }
+      host: process.env.SMTP_HOST,
+      port,
+      secure,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    }
     : {
-        host: process.env.SMTP_HOST,
-        port,
-        secure,
-        service: process.env.SMTP_SERVICE || "gmail",
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
-        },
-      };
+      service: process.env.SMTP_SERVICE || "gmail",
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    };
 
   cachedTransporter = nodemailer.createTransport(transportConfig);
   return cachedTransporter;
