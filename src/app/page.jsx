@@ -398,17 +398,17 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
             <div className="max-w-2xl flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md font-semibold text-light-secondary">
-                04 · Foundation &amp; Ladies Leadership
+                04 · Foundation Team &amp; Ladies Members
               </span>
               <h2 className="font-display text-display-lg-mobile sm:text-display-lg font-semibold text-light-primary text-balance">
-                Guided by 20 Community Leaders
+                Guided by 20 Members
               </h2>
             </div>
             <a
               href="/leadership"
               className="font-label text-label-lg font-bold text-light-primary underline underline-offset-4 decoration-light-primary/40 transition-colors duration-150 hover:text-light-secondary shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary"
             >
-              Meet all 20 leaders
+              Meet all 20 members
             </a>
           </div>
 
@@ -416,7 +416,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-gutter-md">
               <div className="flex items-baseline justify-between border-b border-light-on-surface/10 pb-2">
                 <h3 className="font-headline text-title-lg font-semibold text-light-primary">
-                  Foundation leadership
+                  Kokan Cultural Foundation Team
                 </h3>
                 <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                   9 members
@@ -464,7 +464,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-gutter-md lg:pl-gutter-xl">
               <div className="flex items-baseline justify-between border-b border-light-on-surface/10 pb-2">
                 <h3 className="font-headline text-title-lg font-semibold text-light-primary">
-                  Ladies team
+                  Ladies Wing
                 </h3>
                 <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                   11 members
