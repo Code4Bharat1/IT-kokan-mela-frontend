@@ -122,13 +122,13 @@ export async function POST(request) {
     try {
       mailResult = await sendContactEmail(saved);
     } catch (mailErr) {
-      console.error("[api/contact] Nodemailer delivery failed:", mailErr);
+      console.error("[api/contact] Resend email delivery failed:", mailErr);
       return NextResponse.json(
         {
           ok: false,
           referenceId: saved.referenceId,
           message:
-            "Your enquiry was recorded, but email delivery failed. Please check SMTP settings or email us directly.",
+            "Your enquiry was recorded, but email delivery failed. Please check Resend settings or email us directly.",
         },
         { status: 502 }
       );

@@ -1,6 +1,6 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-let cachedTransporter = null;
+let cachedResend = null;
 
 function escapeHtml(value = "") {
   return String(value)
@@ -11,41 +11,16 @@ function escapeHtml(value = "") {
     .replace(/'/g, "&#39;");
 }
 
-export function isSmtpConfigured() {
-  return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+export function isResendConfigured() {
+  return Boolean(process.env.RESEND_API_KEY);
 }
 
-function getTransporter() {
-  if (cachedTransporter) {
-    return cachedTransporter;
+function getResendClient() {
+  if (cachedResend) {
+    return cachedResend;
   }
-
-  const port = Number(process.env.SMTP_PORT || 587);
-  const secure =
-    process.env.SMTP_SECURE !== undefined
-      ? process.env.SMTP_SECURE === "true"
-      : port === 465;
-
-  const transportConfig = process.env.SMTP_HOST
-    ? {
-      host: process.env.SMTP_HOST,
-      port,
-      secure,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    }
-    : {
-      service: process.env.SMTP_SERVICE || "gmail",
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    };
-
-  cachedTransporter = nodemailer.createTransport(transportConfig);
-  return cachedTransporter;
+  cachedResend = new Resend(process.env.RESEND_API_KEY);
+  return cachedResend;
 }
 
 function buildAdminEmail(record) {
@@ -105,38 +80,44 @@ function buildAdminEmail(record) {
 }
 
 /**
- * Sends the contact enquiry notification email directly to the admin inbox via Nodemailer.
+ * Sends the contact enquiry notification email directly to the admin inbox via Resend.
  * Never emails the visitor/submitter directly.
- * If SMTP environment variables are not configured, logs a notice and returns { sent: false, skipped: true }.
+ * If RESEND_API_KEY is not configured, logs a notice and returns { sent: false, skipped: true }.
  */
 export async function sendContactEmail(record) {
-  if (!isSmtpConfigured()) {
+  if (!isResendConfigured()) {
     console.warn(
-      `[contact-mailer] SMTP is not configured (set SMTP_HOST/SMTP_SERVICE, SMTP_USER, SMTP_PASS in .env.local). Skipping email for ${record.referenceId}.`
+      `[contact-mailer] RESEND_API_KEY is not configured in .env. Skipping email for ${record.referenceId}.`
     );
     return { sent: false, skipped: true };
   }
 
-  const transporter = getTransporter();
-  const fromEmail = process.env.CONTACT_FROM_EMAIL || process.env.SMTP_USER;
+  const resend = getResendClient();
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL ||
+    "Kokan Cultural Foundation <onboarding@resend.dev>";
   const adminEmail =
     process.env.ADMIN_EMAIL ||
     process.env.CONTACT_TO_EMAIL ||
-    "Kokanculturalfoundation@gmail.com";
+    "partnerships@kokanculturalfoundation.org";
   const { text, html } = buildAdminEmail(record);
 
-  const info = await transporter.sendMail({
-    from: `"Kokan Cultural Foundation Website" <${fromEmail}>`,
-    to: adminEmail,
+  const { data, error } = await resend.emails.send({
+    from: fromEmail,
+    to: [adminEmail],
     replyTo: `"${record.name}" <${record.email}>`,
     subject: `[${record.referenceId}] ${record.inquiryLabel}: ${record.subject}`,
     text,
     html,
   });
 
+  if (error) {
+    throw new Error(error.message || "Resend API failed to send email.");
+  }
+
   return {
     sent: true,
     skipped: false,
-    messageId: info.messageId,
+    messageId: data?.id || null,
   };
 }
