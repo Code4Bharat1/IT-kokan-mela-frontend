@@ -11,7 +11,7 @@ const PRESIDING_LEADERS = [
     role: "Chairman",
     bio: "Doctor; Social Worker with Darul Masakin Association and WSEL Night School.",
     image: "/images/leader_1_aziz_sawant.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "kamal-mandlekar",
@@ -19,7 +19,7 @@ const PRESIDING_LEADERS = [
     role: "President",
     bio: "Founder and Vice Chairman, Kokan Mela Team; Director, KSUMS HBJ ITI Dabhol. Social Worker.",
     image: "/images/leader_2_kamal_mandlekar.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
 ];
 
@@ -30,7 +30,7 @@ const FOUNDATION_MEMBERS = [
     role: "Vice President",
     bio: "MD, Alvi Forex Pvt. Ltd. and Alvi Tour & Travels; President, Alvi Foundation. Social Worker.",
     image: "/images/leader_3_imran_alvi.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "rehan-khatib",
@@ -38,7 +38,7 @@ const FOUNDATION_MEMBERS = [
     role: "Vice President",
     bio: "Entrepreneur; Social Worker.",
     image: "/images/leader_4_rehan_khatib.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "imran-mulla",
@@ -46,7 +46,7 @@ const FOUNDATION_MEMBERS = [
     role: "General Secretary",
     bio: "Entrepreneur; Politician; Social Worker.",
     image: "/images/leader_5_imran_mulla.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "shafi-khan",
@@ -54,7 +54,7 @@ const FOUNDATION_MEMBERS = [
     role: "Joint General Secretary",
     bio: "Retired Superintendent of Customs & Central Excise; former Intelligence Officer, Narcotics Control Bureau. Social Worker.",
     image: "/images/leader_6_shafi_khan.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "asif-khalifey",
@@ -62,7 +62,7 @@ const FOUNDATION_MEMBERS = [
     role: "Treasurer",
     bio: "GST, Central Excise & Customs practitioner and auditor; Social Worker.",
     image: "/images/leader_7_asif_khalifey.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "rizwan-lala",
@@ -70,7 +70,7 @@ const FOUNDATION_MEMBERS = [
     role: "Joint Treasurer",
     bio: "Former banker, Kokan Mercantile Bank; affiliated with trusts, NGOs and societies. Social Worker.",
     image: "/images/leader_8_rizwan_lala.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
   {
     id: "zafar-shamsi",
@@ -78,7 +78,7 @@ const FOUNDATION_MEMBERS = [
     role: "Joint General Secretary",
     bio: "Senior Executive – Aviation, Tourism & Business Development; CEO, ZAS Enterprises. Social Worker.",
     image: "/images/leader_9_zafar_shamsi.png",
-    wing: "Foundation Executive Board",
+    wing: "Trusty of Kokan Culture Foundation",
   },
 ];
 
@@ -162,10 +162,9 @@ const LADIES_MEMBERS = [
   },
 ];
 
-const ALL_LEADERS = [...PRESIDING_LEADERS, ...FOUNDATION_MEMBERS, ...LADIES_MEMBERS];
+const TRUSTY = [...PRESIDING_LEADERS, ...FOUNDATION_MEMBERS];
 
 const FILTER_OPTIONS = [
-  // { id: "all", label: "All Leadership", count: 20 },
   { id: "executive", label: "Trusty of Kokan Culture Foundation", count: 9 },
   { id: "ladies", label: "Ladies Wing", count: 11 },
 ];
@@ -173,18 +172,13 @@ const FILTER_OPTIONS = [
 const HERO_PILLARS = [
   {
     icon: "shield_person",
-    title: "09 Executive Board",
-    subtitle: "Office bearers guiding governance & festival vision",
+    title: "09 Trusty",
+    subtitle: "Trusty guiding the foundation and its community initiatives",
   },
   {
     icon: "diversity_3",
-    title: "11 Ladies Member",
-    subtitle: "Women leaders across banking, aviation, law & civic life",
-  },
-  {
-    icon: "groups",
-    title: "20 Stewards",
-    subtitle: "Serving Kokan heritage, community & opportunity",
+    title: "11 Ladies Members",
+    subtitle: "Women leaders across banking, aviation, law and civic life",
   },
   {
     icon: "calendar_month",
@@ -194,12 +188,13 @@ const HERO_PILLARS = [
 ];
 
 export default function LeadershipPage() {
-  const [activeWing, setActiveWing] = useState("all");
+  const [activeWing, setActiveWing] = useState("executive");
   const [selectedLeader, setSelectedLeader] = useState(null);
   const dialogRef = useRef(null);
 
-  const showExecutive = activeWing === "all" || activeWing === "executive";
-  const showLadies = activeWing === "all" || activeWing === "ladies";
+  const showExecutive = activeWing === "executive";
+  const showLadies = activeWing === "ladies";
+  const currentMembers = showExecutive ? TRUSTY : LADIES_MEMBERS;
 
   function openProfile(leader) {
     setSelectedLeader(leader);
@@ -213,10 +208,10 @@ export default function LeadershipPage() {
 
   function stepProfile(direction) {
     if (!selectedLeader) return;
-    const idx = ALL_LEADERS.findIndex((l) => l.id === selectedLeader.id);
-    if (idx === -1) return;
-    const nextIdx = (idx + direction + ALL_LEADERS.length) % ALL_LEADERS.length;
-    setSelectedLeader(ALL_LEADERS[nextIdx]);
+    const idx = currentMembers.findIndex((leader) => leader.id === selectedLeader.id);
+    if (idx === -1 || currentMembers.length === 0) return;
+    const nextIdx = (idx + direction + currentMembers.length) % currentMembers.length;
+    setSelectedLeader(currentMembers[nextIdx]);
   }
 
   return (
@@ -280,8 +275,7 @@ export default function LeadershipPage() {
             </div>
 
             <p className="font-pro-body text-base sm:text-lg text-white/85 max-w-lg text-pretty leading-[1.75] tracking-[0.01em]">
-              Meet the 9-member Executive Board and the 11-member Ladies Wing guiding a
-              landmark celebration of Konkan heritage, community, and youth opportunity.
+              Meet the 9 Trusty of Kokan Culture Foundation and the 11 members of the Ladies Wing, working together to preserve Konkan heritage, strengthen the community, and create opportunities.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -322,7 +316,7 @@ export default function LeadershipPage() {
                 />
                 <div className="absolute bottom-3.5 right-4 text-right">
                   <p className="font-pro-display text-[11px] font-bold uppercase tracking-[0.16em] text-light-tertiary">
-                    Executive Planning · Mumbai
+                    Trusty Planning · Mumbai
                   </p>
                 </div>
               </div>
@@ -333,7 +327,7 @@ export default function LeadershipPage() {
                   verified
                 </span>
                 <span className="font-pro-display text-xs font-bold uppercase tracking-wider text-white">
-                  20 Community Stewards
+                  Kokan Culture Foundation
                 </span>
               </div>
 
@@ -351,9 +345,9 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* FLOATING WHITE 4-PILLAR CREDENTIAL BAR */}
+      {/* FLOATING WHITE 3-PILLAR CREDENTIAL BAR */}
       <div className="relative z-20 max-w-6xl mx-auto px-gutter-xl -mt-14">
-        <div className="bg-white rounded-2xl border border-light-outline-variant/90 shadow-[0_22px_50px_-16px_rgba(47,49,146,0.20)] px-6 py-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-light-outline-variant">
+        <div className="bg-white rounded-2xl border border-light-outline-variant/90 shadow-[0_22px_50px_-16px_rgba(47,49,146,0.20)] px-6 py-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-0 lg:divide-x lg:divide-light-outline-variant">
           {HERO_PILLARS.map((pillar) => (
             <div
               key={pillar.title}
@@ -435,10 +429,10 @@ export default function LeadershipPage() {
           <div className="max-w-5xl mx-auto px-gutter-xl flex flex-col gap-14">
             <div className="flex flex-col items-center text-center gap-2">
               <span className="font-pro-display text-xs font-bold tracking-[0.18em] uppercase text-light-secondary">
-                Executive Board · 09 Members
+                Trusty · 09 Members
               </span>
               <h3 className="font-pro-display font-bold text-2xl sm:text-4xl leading-[1.25] tracking-normal text-light-primary">
-                Kokan Cultural Foundation Team
+                Trusty of Kokan Culture Foundation
               </h3>
             </div>
 
@@ -685,7 +679,7 @@ export default function LeadershipPage() {
 
             <div className="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
               <div className="sm:col-span-5">
-                {selectedLeader.wing === "Foundation Executive Board" ? (
+                {selectedLeader.wing === "Trusty of Kokan Culture Foundation" ? (
                   <div className="w-full aspect-[4/5] p-2 rounded-2xl bg-gradient-to-br from-[#16195E] via-light-primary to-[#104D59]">
                     <div className="w-full h-full rounded-xl overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100">
                       <img
