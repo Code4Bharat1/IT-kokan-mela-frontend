@@ -400,9 +400,9 @@ export default function HomePage() {
               <span className="font-label text-label-md font-semibold text-light-secondary">
                 04 · Foundation Team &amp; Ladies Members
               </span>
-              <h2 className="font-display text-display-lg-mobile sm:text-display-lg font-semibold text-light-primary text-balance">
+              {/* <h2 className="font-display text-display-lg-mobile sm:text-display-lg font-semibold text-light-primary text-balance">
                 Guided by 20 Members
-              </h2>
+              </h2> */}
             </div>
             <a
               href="/leadership"
